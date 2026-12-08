@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Bóng bay</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../shared/style.css">
+  <style>
+    body { background: linear-gradient(#bfe6ff, #eaf7ff); overflow: hidden; }
+    .ask { display: flex; align-items: center; gap: 10px; font-size: 1.6rem; font-weight: 800; background: #fff; border-radius: 18px; padding: 4px 18px; }
+    .swatch { width: 36px; height: 44px; border-radius: 50% 50% 46% 46%; }
+    .sky { position: relative; flex: 1; overflow: hidden; }
+    .balloon {
+      position: absolute; left: 0; top: 0; width: 90px; height: 110px; border-radius: 50% 50% 46% 46%;
+      cursor: pointer; touch-action: none;
+      box-shadow: inset -10px -12px 0 rgba(0,0,0,.12), inset 10px 10px 0 rgba(255,255,255,.25);
+    }
+    .balloon::after {
+      content: ''; position: absolute; left: 50%; top: 100%; width: 2px; height: 60px;
+      background: rgba(60,60,60,.5);
+    }
+    .balloon::before {
+      content: ''; position: absolute; left: calc(50% - 7px); top: calc(100% - 4px);
+      border: 7px solid transparent; border-bottom-color: inherit;
+    }
+    .puff { position: absolute; font-size: 2.6rem; pointer-events: none; animation: puff .5s forwards; }
+    @keyframes puff { to { transform: scale(1.8); opacity: 0; } }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="btn back" href="../../../index.html">⬅ Về</a>
+    <div class="ask">Chạm bóng màu <span id="colorName">ĐỎ</span> <span class="swatch" id="swatch"></span></div>
+    <span class="pill" id="score">🎈 0</span>
+  </div>
+  <div class="sky" id="sky"></div>
+</div>
+
+<div class="overlay" id="ov">
+  <h2>🎈 Bóng bay sắc màu</h2>
+  <p>Nghe và nhìn màu ở trên, rồi chạm vào quả bóng đúng màu nhé!</p>
+  <button class="btn big green" id="startBtn">Bắt đầu</button>
+</div>
+
+<script src="../../shared/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

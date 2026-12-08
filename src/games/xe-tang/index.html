@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Xe tăng</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../shared/style.css">
+  <style>
+    body { background: #cfe9b8; }
+    .stage { position: relative; flex: 1; min-height: 0; margin: 0 12px 12px; }
+    canvas { display: block; width: 100%; height: 100%; border-radius: 20px; background: #9fd47a; box-shadow: inset 0 0 0 6px #6aa84f; }
+    .touch { position: absolute; bottom: 16px; display: none; gap: 6px; }
+    .touch.show { display: grid; }
+    .dpad { left: 16px; grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(3, 64px); }
+    .tbtn {
+      border: none; border-radius: 16px; background: rgba(255,255,255,.75);
+      font-size: 2rem; color: #3b2a1a; touch-action: none;
+    }
+    .tbtn.on { background: #ffc83d; }
+    .fire { right: 16px; }
+    .fire .tbtn { width: 110px; height: 110px; border-radius: 50%; background: rgba(201,48,58,.9); color: #fff; font-size: 1.6rem; font-weight: 800; }
+    .fire .tbtn.on { background: #ff5a5f; }
+    .keys { font-size: 1.2rem; background: #fff; border-radius: 16px; padding: 10px 18px; }
+    kbd { background: #3b2a1a; color: #fff; border-radius: 6px; padding: 0 8px; }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="btn back" href="../../../index.html">⬅ Về</a>
+    <span class="pill" id="wave">Màn 1</span>
+    <span class="pill" id="lives">❤️❤️❤️</span>
+    <span class="pill" id="score">⭐ 0</span>
+  </div>
+  <div class="stage">
+    <canvas id="cv"></canvas>
+    <div class="touch dpad" id="dpad">
+      <span></span><button class="tbtn" data-dir="up">▲</button><span></span>
+      <button class="tbtn" data-dir="left">◀</button><span></span><button class="tbtn" data-dir="right">▶</button>
+      <span></span><button class="tbtn" data-dir="down">▼</button><span></span>
+    </div>
+    <div class="touch fire" id="firepad"><button class="tbtn" id="fireBtn">BẮN</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="ov">
+  <h2 id="ovTitle">🛡️ Xe tăng dũng cảm</h2>
+  <p id="ovText">Lái xe tăng xanh, bắn hết xe tăng đồ chơi. Nhặt ⭐ để có điểm, ❤️ để thêm mạng!</p>
+  <div class="keys" id="ovKeys">Chạy: <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> hoặc <kbd>W A S D</kbd> &nbsp; Bắn: <kbd>Space</kbd></div>
+  <button class="btn big green" id="ovBtn">Bắt đầu</button>
+</div>
+
+<script src="../../shared/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

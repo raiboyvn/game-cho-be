@@ -1,0 +1,72 @@
+:root {
+  --bg: #d9f1ff;
+  --ink: #3b2a1a;
+  --card: #ffffff;
+  --red: #ff5a5f;
+  --blue: #3fa9f5;
+  --green: #3cbf63;
+  --yellow: #ffc83d;
+  --purple: #9b6bff;
+  --orange: #ff9a3c;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: 'Baloo 2', 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.page { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 10px 16px; flex-wrap: wrap;
+}
+.topbar h1 { margin: 0; font-size: 1.8rem; }
+
+.btn {
+  font: inherit; font-weight: 800; font-size: 1.3rem;
+  border: none; border-radius: 18px; padding: 10px 22px;
+  background: #1a6aad; color: #fff; cursor: pointer;
+  box-shadow: 0 6px 0 rgba(0,0,0,.18);
+  text-decoration: none; display: inline-block;
+}
+.btn:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,.18); }
+.btn.big { font-size: 2rem; padding: 14px 40px; }
+.btn.back { background: #fff; color: var(--ink); }
+.btn.green { background: #157f3a; }
+
+.pill {
+  font-size: 1.5rem; font-weight: 800; background: #fff;
+  border-radius: 16px; padding: 4px 16px; box-shadow: 0 3px 0 rgba(0,0,0,.08);
+}
+
+.overlay {
+  position: fixed; inset: 0; z-index: 50;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 16px; padding: 16px; text-align: center;
+  background: rgba(217, 241, 255, .94);
+}
+.overlay[hidden] { display: none; }
+.overlay h2 { font-size: 3rem; margin: 0; line-height: 1.1; }
+.overlay p { font-size: 1.4rem; margin: 0; max-width: 560px; }
+
+.confetti {
+  position: fixed; top: -24px; width: 12px; height: 18px; z-index: 60;
+  pointer-events: none; border-radius: 3px;
+  animation: fall linear forwards;
+}
+@keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+.shake { animation: shake .3s; }

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Lật thẻ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../shared/style.css">
+  <style>
+    body { background: #f1e9ff; }
+    .board {
+      flex: 1; display: grid; gap: 14px; padding: 8px 16px 20px; margin: 0 auto; width: 100%;
+      max-width: 720px; grid-template-columns: repeat(4, 1fr); align-content: center;
+    }
+    @media (max-width: 520px) { .board { grid-template-columns: repeat(3, 1fr); } }
+    .card { aspect-ratio: 3 / 4; perspective: 800px; cursor: pointer; max-height: 26vh; }
+    .inner { position: relative; width: 100%; height: 100%; transition: transform .4s; transform-style: preserve-3d; }
+    .card.open .inner, .card.done .inner { transform: rotateY(180deg); }
+    .face {
+      position: absolute; inset: 0; border-radius: 20px; backface-visibility: hidden;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 0 rgba(0,0,0,.12);
+    }
+    .back-face { background: #6a3dd1; color: #fff; font-size: 2.6rem; font-weight: 800; }
+    .front-face { background: #fff; transform: rotateY(180deg); font-size: clamp(2.8rem, 9vw, 4.4rem); }
+    .card.done .front-face { background: #fff3c4; }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="btn back" href="../../../index.html">⬅ Về</a>
+    <h1>🃏 Lật thẻ</h1>
+    <span class="pill" id="moves">Lượt: 0</span>
+  </div>
+  <div class="board" id="board"></div>
+</div>
+
+<div class="overlay" id="ov" hidden>
+  <h2>🏆 Tuyệt vời!</h2>
+  <p id="winText"></p>
+  <button class="btn big green" id="againBtn">Chơi lại</button>
+</div>
+
+<script src="../../shared/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

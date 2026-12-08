@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game cho bé</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/shared/style.css">
+  <style>
+    .hero { text-align: center; padding: 28px 16px 8px; }
+    .hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin: 0; }
+    .hero p { font-size: 1.3rem; margin: 4px 0 0; }
+    .grid {
+      display: grid; gap: 20px; padding: 20px 16px 40px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      max-width: 1100px; margin: 0 auto;
+    }
+    .game {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 6px; min-height: 220px; border-radius: 28px; padding: 20px;
+      color: #fff; text-decoration: none; text-align: center;
+      box-shadow: 0 10px 0 rgba(0,0,0,.15);
+      transition: transform .15s;
+    }
+    .game:hover { transform: translateY(-4px) rotate(-1deg); }
+    .game:active { transform: translateY(6px); box-shadow: 0 4px 0 rgba(0,0,0,.15); }
+    .game .ico { font-size: 5rem; line-height: 1; }
+    .game b { font-size: 2rem; }
+    .game span { font-size: 1.1rem; opacity: .95; }
+    .tank { background: #157f3a; }
+    .tank .tag { background: #fff; color: #157f3a; border-radius: 12px; padding: 0 12px; font-weight: 800; }
+    .balloon { background: #c9303a; }
+    .count { background: #1a6aad; }
+    .memory { background: #6a3dd1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1>🎮 Góc vui chơi của bé</h1>
+    <p>Chọn một trò chơi nhé!</p>
+  </header>
+  <main class="grid">
+    <a class="game tank" href="src/games/xe-tang/index.html">
+      <div class="ico">🛡️</div><b>Xe tăng</b>
+      <span class="tag">Dành cho anh</span>
+      <span>Lái xe tăng, bắn xe tăng đồ chơi</span>
+    </a>
+    <a class="game balloon" href="src/games/bong-bay/index.html">
+      <div class="ico">🎈</div><b>Bóng bay</b>
+      <span>Chạm vào bóng đúng màu</span>
+    </a>
+    <a class="game count" href="src/games/dem-so/index.html">
+      <div class="ico">🔢</div><b>Đếm số</b>
+      <span>Đếm hình, chọn số đúng</span>
+    </a>
+    <a class="game memory" href="src/games/lat-the/index.html">
+      <div class="ico">🃏</div><b>Lật thẻ</b>
+      <span>Tìm cặp con vật giống nhau</span>
+    </a>
+  </main>
+</body>
+</html>
